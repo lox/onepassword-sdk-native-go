@@ -1,0 +1,16 @@
+agents:
+  queue: default
+
+steps:
+  - label: ":go: Native checks"
+    key: check
+    # Go caches come from Buildkite Cache (.buildkite/cache.yml). The cluster's
+    # cache policy lets only main builds save, so branches can't poison them.
+    plugins:
+      - setup-go#v0.1.1: ~
+      - mise#v1.1.6: ~
+    command:
+      - buildkite-agent cache restore
+      - mise run ci
+      - buildkite-agent cache save
+    timeout_in_minutes: 15
